@@ -11,6 +11,8 @@ Contributors to this document (please add yourself with your name and initials i
    > I don't think we need a struct for this (the following can just be function call parameters), except maybe for the translation options. - UG
 - **input** (string): The string to be translated 
 > (JP: Is this bounded in length?)
+>> UG: At some point we'll also need to add errors and warnings to the response. It should be bounded in length, but ultimately it's the number of tokens and not the number of bytes that matters, so we'll need two checks: one for string length and one for number of tokens. If the sentence is too long, we have two options: chop it up and add a warning that it was chopped up, or refuse it with an appropriate error message.
+
 - **sourceLanguage** (string): The source language (not to be used initially, but may be useful later when a single TranslationService API offers multiple translation directions.)
 - **targetLanguage** (string): The source language (not to be used initially, but may be useful later when a single TranslationService API offers multiple translation directions.)
 - search paramters:
@@ -64,3 +66,6 @@ I realize that this involves quite a few memory allocations. I'm open to alterna
 ## Response Signature/Data Type?
 
 > JP: What is this now? Same payload as REST with JSON response? How do ranges come in here?
+
+>> UG: I've been trying to get a response to the latter question for a while, especially with respect to the fact that JSON is usually encoded in UTF-8 and JavaScript uses UTF-16 internally, so byte ranges may not be as useful as code point ranges.\
+>> By the way, if you want to take over alignment handling (map token alignments back to StringPiece for the time being; we can scratch our heads as to how to convert that to jSON later), that would be great, as nothing has been done in that respect yet beyond reporting token alignments in the JSON handler. As for the first two questions, in the REST server is JSON blob in (via POST), JSON blob out. I'm using RapidJSON for JSON handling; the code is in the src/service/api directory and its subdirectories in mts.
