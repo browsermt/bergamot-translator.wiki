@@ -16,7 +16,7 @@ Contributors to this document (please add yourself with your name and initials i
     > I suggest to make this optional, because providing it costs extra time and that is wasted if the client has no need for it. - UG
   - **withQualityEstimate**: include quality estimates
     Details to be determined; not relevant at this point. - UG
-  - Optionally a callback function that is to be executed at the end of processing the request (e.g., because the client doesn't want to keep track of the future; this is reasonable for example in a message passing scenario where one thread reads from an input channel and instead of keeping track of things, the response is to be sent to an output channel; the default callback is to fulfil the promise corresponding to the futur.e
+  - Optionally a callback function that is to be executed at the end of processing the request (e.g., because the client doesn't want to keep track of the future; this is reasonable for example in a message passing scenario where one thread reads from an input channel and instead of keeping track of things, the response is to be sent to an output channel; the default callback is to fulfil the promise corresponding to the future.
   - ...
 
 Upon receiving a request, the server returns a TranslationRequest
@@ -34,11 +34,11 @@ After receiving a request the service performs the following preprocessing steps
 - sentence splitting
 - tokenization
 
-and pushes each tokenized sentence onto the **MaxiBatchQueue**. It gets back a future to the result for this sentence translation (or rather, a struct that contains this future, this allows us to monitor jobs while they are in progress). The MaxiBatchQueue lines up pending individual sentence translation jobs (**JOB**) for processing.
+and pushes each tokenized sentence onto the **MaxiBatchQueue**. It gets back a future to the result for this sentence translation (or rather, a struct that contains this future, this allows us to monitor jobs while they are in progress). The MaxiBatchQueue lines up pending individual sentence translation jobs (**Job**) for processing.
 
 As an interim summary: Client posts paragraph-level request, gets back struct that contains future to paragraph-level result. At the sentence level, we use the same mechanism, but that's internal to the service and not exposed to the outside. 
 
-The **BatchGenerator** monitors both the **MaxiBatchQueue** and the **MiniBatchQueue**. It reads at most **MaxiBatchSize** tokenized input (we can be flexible whether that's measured in tokens or sentences) from the **MaxiBatchQueue**, sorts the respective sentences, creates batches of sentences of ideally similare sentence length, and pushes those onto the **MiniBatchQueue**. It processes less than **MaxiBatchSize** input if both the **MaxiBatchQueue** and the **MiniBatchQueue** are empty. Then it just processes what's there to keep the **MiniBatchQueue** filled.
+The **BatchGenerator** monitors both the **MaxiBatchQueue** and the **MiniBatchQueue**. It reads at most **MaxiBatchSize** tokenized input (we can be flexible whether that's measured in tokens or sentences) from the **MaxiBatchQueue**, sorts the respective sentences, creates batches of sentences of ideally similar sentence length, and pushes those onto the **MiniBatchQueue**. It processes less than **MaxiBatchSize** input if both the **MaxiBatchQueue** and the **MiniBatchQueue** are empty. Then it just processes what's there to keep the **MiniBatchQueue** filled.
 
 The translation service maintains a number of workers (one per 'device', which can be a CPU core or a GPU), each of which monitors the **MiniBatchQueue** and processes one batch after another in a run-until-Simon-says-stop loop. After batch processing, a callback function is called for each individual sentence that fulfils the promise. Once all promises within a multi-sentence request have been fulfiled, the promise for the request is fulfilled.
 
