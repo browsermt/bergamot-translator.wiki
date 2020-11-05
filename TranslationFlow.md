@@ -1,10 +1,11 @@
 # Flow of a translation request through the translation service.
 
-This document discusses the flow of a translation request through the translation service. It is currently a live discussion document and things will change as the discussion progresses. Note that my description does not accurately reflect what's currently going on in mts (currently workers process MaxiBatches directoy). To facilitate discussion, please respond inline (with MarkDown >, >>, etc) and 'sign' your contributions with your initials. - UG
+This document discusses the flow of a translation request through the translation service. It is currently a live discussion document and things will change as the discussion progresses. Note that my description does not accurately reflect what's currently going on in mts (currently workers process MaxiBatches directly). To facilitate discussion, please respond inline (with MarkDown >, >>, etc) and 'sign' your contributions with your initials. - UG
 
 Contributors to this document (please add yourself with your name and initials if you comment inline):
 - Ulrich Germann (UG)
 - Jerin Philip (JP)
+- Kennneth Heafield (KH)
 
 # Translation requests
 ## Parameters for submitting a request
@@ -12,6 +13,7 @@ Contributors to this document (please add yourself with your name and initials i
 - **input** (string): The string to be translated 
 > (JP: Is this bounded in length?)
 >> UG: At some point we'll also need to add errors and warnings to the response. It should be bounded in length, but ultimately it's the number of tokens and not the number of bytes that matters, so we'll need two checks: one for string length and one for number of tokens. If the sentence is too long, we have two options: chop it up and add a warning that it was chopped up, or refuse it with an appropriate error message.
+>>> KH the sentence splitter shall impose a maximum length.  
 
 - **sourceLanguage** (string): The source language (not to be used initially, but may be useful later when a single TranslationService API offers multiple translation directions.)
 - **targetLanguage** (string): The source language (not to be used initially, but may be useful later when a single TranslationService API offers multiple translation directions.)
