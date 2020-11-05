@@ -4,11 +4,13 @@ This document discusses the of a translation request through the translation ser
 
 Contributors to this document (please add yourself with your name and initials if you comment inline):
 - Ulrich Germann (UG)
+- Jerin Philip (JP)
 
 # Translation requests
 ## Parameters for submitting a request
    > I don't think we need a struct for this (the following can just be function call parameters), except maybe for the translation options. - UG
-- **input** (string): The string to be translated
+- **input** (string): The string to be translated 
+> (JP: Is this bounded in length?)
 - **sourceLanguage** (string): The source language (not to be used initially, but may be useful later when a single TranslationService API offers multiple translation directions.)
 - **targetLanguage** (string): The source language (not to be used initially, but may be useful later when a single TranslationService API offers multiple translation directions.)
 - search paramters:
@@ -58,3 +60,7 @@ I suggest to use shared and weak pointers for self-cancelling requests.
 
 I realize that this involves quite a few memory allocations. I'm open to alternative suggestions.
 
+
+## Response Signature/Data Type?
+
+> JP: What is this now? Same payload as REST with JSON response? How do ranges come in here?
