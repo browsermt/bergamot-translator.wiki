@@ -9,6 +9,9 @@ Contributors to this document (please add yourself with your name and initials i
 
 # Translation requests
 ## Parameters for submitting a request
+
+> KH Sigh, are we redesigning the API again?  
+
    > I don't think we need a struct for this (the following can just be function call parameters), except maybe for the translation options. - UG
 - **input** (string): The string to be translated 
 > (JP: Is this bounded in length?)
