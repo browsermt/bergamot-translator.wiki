@@ -13,7 +13,7 @@ Contributors to this document (please add yourself with your name and initials i
 - **input** (string): The string to be translated 
 > (JP: Is this bounded in length?)
 >> UG: At some point we'll also need to add errors and warnings to the response. It should be bounded in length, but ultimately it's the number of tokens and not the number of bytes that matters, so we'll need two checks: one for string length and one for number of tokens. If the sentence is too long, we have two options: chop it up and add a warning that it was chopped up, or refuse it with an appropriate error message.
->>> KH the sentence splitter shall impose a maximum length.  
+>>> KH the sentence splitter shall impose a maximum length.  This came up on the call.  I don't think we need a warning yet.  
 
 - **sourceLanguage** (string): The source language (not to be used initially, but may be useful later when a single TranslationService API offers multiple translation directions.)
 - **targetLanguage** (string): The source language (not to be used initially, but may be useful later when a single TranslationService API offers multiple translation directions.)
