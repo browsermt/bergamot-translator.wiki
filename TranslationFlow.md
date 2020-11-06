@@ -14,7 +14,7 @@ Contributors to this document (please add yourself with your name and initials i
 
    > KH Sigh, are we redesigning the API again?
    >> UG I have no strong feelings and am fairly flexible about this. That said, I think there are benefits to returning a struct right away with a future to the result as a member rather than a future to the overall structure, as it will allow the client to monitor progress if they want to. If the client gets a future to the completed request, it can't monitor progress. Excact use case for progress monitoring TBD. Could just be a translation progress bar somewhere. The main point of this write-up is to discuss internal processing, not API. This sections just lays out what input I expect, regardless of how exactly I get it. I really don't care that much about the minutiae of the API design.
-   >> JP By API, Bergamot API? I think we shouldn't. My understanding is to be only bothered about a concrete implementation of (AbstractTranslationModel::translate)[https://github.com/browsermt/bergamot-translator/blob/main/src/translator/AbstractTranslationModel.h#L54-L55). The way it's designed currently, no multilingual models like Johnson (2016)?
+   >> JP By API, Bergamot API? I think we shouldn't. My understanding is to be only bothered about a concrete implementation of [AbstractTranslationModel::translate](https://github.com/browsermt/bergamot-translator/blob/main/src/translator/AbstractTranslationModel.h#L54-L55). The way it's designed currently, no multilingual models like Johnson (2016)? Are you talking something different?
 
    > I don't think we need a struct for this (the following can just be function call parameters), except maybe for the translation options. - UG
 - **input** (string): The string to be translated 
