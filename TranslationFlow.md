@@ -8,6 +8,7 @@ Contributors to this document (please add yourself with your name and initials i
 - Ulrich Germann (UG)
 - Jerin Philip (JP)
 - Kennneth Heafield (KH)
+- Abhishek Aggarwal (AA)
 
 # Translation requests
 ## Parameters for submitting a request
@@ -18,11 +19,16 @@ Contributors to this document (please add yourself with your name and initials i
 
    >> JP By API, Bergamot API? I think we shouldn't. My understanding is to be only bothered about a concrete implementation of [AbstractTranslationModel::translate](https://github.com/browsermt/bergamot-translator/blob/main/src/translator/AbstractTranslationModel.h#L54-L55). The way it's designed currently, no multilingual models like Johnson (2016)? Are you talking something different?
 
+>>> AA: Can anyone share that what sort of information can we provide to the client regarding the progress of the request? and What all will a client be able to do with this information? As per my understanding, client can either cancel the request or wait (via future) for it to get finished. We can leave it to the client to decide on what do until the future gets resolved. e.g. client can show progress bar (as Uli suggested) in UI until the future gets resolved.
+
+
    > I don't think we need a struct for this (the following can just be function call parameters), except maybe for the translation options. - UG
 - **input** (string): The string to be translated 
 > (JP: Is this bounded in length?)
 >> UG: At some point we'll also need to add errors and warnings to the response. It should be bounded in length, but ultimately it's the number of tokens and not the number of bytes that matters, so we'll need two checks: one for string length and one for number of tokens. If the sentence is too long, we have two options: chop it up and add a warning that it was chopped up, or refuse it with an appropriate error message.
->>> KH This came up on the call.  Chop.  I don't think we need a warning yet.  The cap should ideally be denominated in tokens.  
+>>> KH This came up on the call.  Chop.  I don't think we need a warning yet.  The cap should ideally be denominated in tokens.
+>>>> AA: We agreed in [plenary](https://docs.google.com/document/d/11x3tMECWIJ45Fvc9Lpa8TgT5oWB-wmJ40ij-WTLJeUw/edit#) as Kenneth mentioned that *A limit to input, imposed by the consumer of the API primarily*. Therefore, I assume we are not placing any cap on length of **input** on API level. Agreed with Uli on adding Errors/Warnings in the response in general (not just for chopping). When long sentences are chopped, should we warn the client?
+ 
 
 - **sourceLanguage** (string): The source language (not to be used initially, but may be useful later when a single TranslationService API offers multiple translation directions.)
 - **targetLanguage** (string): The source language (not to be used initially, but may be useful later when a single TranslationService API offers multiple translation directions.)
@@ -35,8 +41,9 @@ Contributors to this document (please add yourself with your name and initials i
   - Optionally a callback function that is to be executed at the end of processing the request (e.g., because the client doesn't want to keep track of the future; this is reasonable for example in a message passing scenario where one thread reads from an input channel and instead of keeping track of things, the response is to be sent to an output channel; the default callback is to fulfil the promise corresponding to the future.
     > JP: The quality estimate **should** be a second request (knowing only that it is MCDropout). Mixing it here doesn't save much compute.
   - ...
+> AA: The current [API structure](https://github.com/browsermt/bergamot-translator/blob/main/src/translator/AbstractTranslationModel.h#L54) (at least from the input perspective) is in line with what Uli mentioned above. Text to be translated as a separate parameter. Additional *optional requests* like QE, Alignment etc provided via TranslationRequest structure. Having a separate structure for these additional requests will basically keep the API clean. Regarding the source/target language pair, I designed TranslationModel class that can translate only from 1 source to 1 target language. However, TranslationModel can later be modified (later) to support multi source to multi target language pairs (do such models exist?). API can be modified to accept language pairs and priority as separate parameters later as well.
 
-
+## Result structure
 Upon receiving a request, the server returns a TranslationRequest
 object (or a unique_ptr to one), which contains
 
@@ -45,6 +52,10 @@ object (or a unique_ptr to one), which contains
 - a future to the result
 
 > With respect to optional cancelling, my suggestion for implementation would be that the server returns a shared_ptr to the TranslationRequest, and we keep a weak_ptr within the service for processing. If the request goes away, the weak ptr will be invalid, so the service knows not to bother with it. - UG
+>> AA: I feel this is kind of a secret way of cancelling an already running request. Would an explicit call to cancel be a nicer approach? We can probably return a unique id for every translation request submitted to server and client can cancel using this unique id. Of course, we need to modify the API to return a unique id and a future to the translation result in the response.
+
+> AA: Current API already encapsulates the 1st and 3rd in TranslationResult structure. Could you explain a bit more on what sort of information can we provide to the client regarding the progress of the request? and What all will a client be able to do with this information?
+
 
 # Request processing
 
