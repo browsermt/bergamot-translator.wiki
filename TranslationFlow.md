@@ -14,6 +14,7 @@ Contributors to this document (please add yourself with your name and initials i
 
    > KH Sigh, are we redesigning the API again?
    >> UG I have no strong feelings and am fairly flexible about this. That said, I think there are benefits to returning a struct right away with a future to the result as a member rather than a future to the overall structure, as it will allow the client to monitor progress if they want to. If the client gets a future to the completed request, it can't monitor progress. Excact use case for progress monitoring TBD. Could just be a translation progress bar somewhere. The main point of this write-up is to discuss internal processing, not API. This sections just lays out what input I expect, regardless of how exactly I get it. I really don't care that much about the minutiae of the API design.
+   >> JP By API, Bergamot API? I think we shouldn't. My understanding is to be only bothered about a concrete implementation of (AbstractTranslationModel::translate)[https://github.com/browsermt/bergamot-translator/blob/main/src/translator/AbstractTranslationModel.h#L54-L55). The way it's designed currently, no multilingual models like Johnson (2016)?
 
    > I don't think we need a struct for this (the following can just be function call parameters), except maybe for the translation options. - UG
 - **input** (string): The string to be translated 
@@ -26,10 +27,13 @@ Contributors to this document (please add yourself with your name and initials i
 - search paramters:
   - **withAlignment**: include alignment info in the response?
     > I suggest to make this optional, because providing it costs extra time and that is wasted if the client has no need for it. - UG
+    >> JP: +1
   - **withQualityEstimate**: include quality estimates
     Details to be determined; not relevant at this point. - UG
   - Optionally a callback function that is to be executed at the end of processing the request (e.g., because the client doesn't want to keep track of the future; this is reasonable for example in a message passing scenario where one thread reads from an input channel and instead of keeping track of things, the response is to be sent to an output channel; the default callback is to fulfil the promise corresponding to the future.
+    > JP: The quality estimate **should** be a second request (knowing only that it is MCDropout). Mixing it here doesn't save much compute.
   - ...
+
 
 Upon receiving a request, the server returns a TranslationRequest
 object (or a unique_ptr to one), which contains
@@ -78,7 +82,8 @@ I realize that this involves quite a few memory allocations. I'm open to alterna
 >> UG: I've been trying to get a response to the latter question for a while, especially with respect to the fact that JSON is usually encoded in UTF-8 and JavaScript uses UTF-16 internally, so byte ranges may not be as useful as code point ranges.\
 >> By the way, if you want to take over alignment handling (map token alignments back to StringPiece for the time being; we can scratch our heads as to how to convert that to jSON later), that would be great, as nothing has been done in that respect yet beyond reporting token alignments in the JSON handler. As for the first two questions, in the REST server is JSON blob in (via POST), JSON blob out. I'm using RapidJSON for JSON handling; the code is in the src/service/api directory and its subdirectories in mts, specifically
 >>
->> - job2json and hyp2json here: https://github.com/browsermt/mts/blob/master/src/service/api/rapidjson_utils.cpp
->> - https://github.com/browsermt/mts/blob/master/src/service/api/node_translation.cpp
+>> - job2json and hyp2json here: 
+>>     - https://github.com/browsermt/mts/blob/master/src/service/api/rapidjson_utils.cpp
+>>     - https://github.com/browsermt/mts/blob/master/src/service/api/bergamot/node_translation.cpp
 >> 
 >> RapidJSON is a bit unwieldy because it is designed to be fast and avoids memory allocation wherever possible, so Kenneth will love it.
