@@ -70,6 +70,7 @@ As an interim summary: Client posts paragraph-level request, gets back struct th
 The **BatchGenerator** monitors both the **MaxiBatchQueue** and the **MiniBatchQueue**. It reads at most **MaxiBatchSize** tokenized input (we can be flexible whether that's measured in tokens or sentences) from the **MaxiBatchQueue**, sorts the respective sentences, creates batches of sentences of ideally similar sentence length, and pushes those onto the **MiniBatchQueue**. It processes less than **MaxiBatchSize** input if both the **MaxiBatchQueue** and the **MiniBatchQueue** are empty. Then it just processes what's there to keep the **MiniBatchQueue** filled.
 
 The translation service maintains a number of workers (one per 'device', which can be a CPU core or a GPU), each of which monitors the **MiniBatchQueue** and processes one batch after another in a run-until-Simon-says-stop loop. After batch processing, a callback function is called for each individual sentence that fulfils the promise. Once all promises within a multi-sentence request have been fulfiled, the promise for the request is fulfilled.
+> `each of which monitors the MiniBatchQueue` Do you mean to say **MaxiBatchQueue** here?
 
 # Self-cancelling requests
 
