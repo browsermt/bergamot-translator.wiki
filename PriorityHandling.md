@@ -4,7 +4,7 @@ Here's what I (UG) propose for handling priorities in the queue.
 
 As usual, please respond by using quotation markup (> , >>, etc.) to respond to suggestions and responses, and mark with your initials so that we can keep track of who's saying what.
 
-Currently, Individual Sentence Translation Requests (ISTRs) are prioritised by sequence numbers. The sequence number is incrementally increased for each incoming request, and the lower the sequence number, the higher the priority.
+Currently, Individual Sentence Translation Requests ('request') are prioritised by sequence numbers. The sequence number is incrementally increased for each incoming request, and the lower the sequence number, the higher the priority.
 
 I propose to combine this with priority levels based on the notion of *patience*. Let's assume we implement patience and sequence numbers as signed integer values.
 
