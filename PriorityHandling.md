@@ -18,11 +18,11 @@ e.g.
   ```
   if (A.patience == B.patience) {   // I expect this to be the most common case, so we check this first
     return A.sequence_number < B.sequence_number;
+  }
   else if (A.patience <= 0 || B.patience <= 0) {
     return A.patience < B.patience; // One of the two is impatient; go by patience level
-    }
+  }
   else { // both are patient, go by sum of patience level and sequence number
     return A.sequence_number+A.patience < B.sequence_number + B.patience;
-    }
   }
   ```
