@@ -8,7 +8,7 @@ Currently, Individual Sentence Translation Requests ('request') are prioritised 
 
 I propose to combine this with priority levels based on the notion of *patience*. Let's assume we implement patience and sequence numbers as signed integer values.
 
-- A request is automatically assigned a sequence number (int64_t; if we reach the end of the range new requests should be blocked until the queue is empty and then the sequence number should be reset to 0; this will happen only very, very rarely, if ever, but the code should provide for it; it the queue is idle, we can automatically reset), which currently determines the order of priority.
+- A request is automatically assigned a sequence number (int64_t; if we reach the end of the range new requests should be blocked until the queue is empty and then the sequence number should be reset to 0; this will happen only very, very rarely, if ever, but the code should provide for it. If the queue is ever idle, we can automatically reset the sequence counter), which currently determines the order of priority.
 
 - In addition, requests will have a patience level (int64_t). This parameter indicates how many other requests a particular request is willing to let in front of it before insisting on being processed.
 - For patience levels < 0, the patience level is the primary sorting criterion and the sequence number is the tie breaker.
