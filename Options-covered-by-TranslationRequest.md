@@ -14,7 +14,8 @@ concat-strategy: faithful # faithful | space
 
 ## Documentation
 
-
-1. `alignment-threshold`: Alignment threshold dictates which values to filter to make what would be a dense alignment matrix into a sparse representation, making it easily consumable for the client. A value of 0.0f means do not filter out any, 0.2f is default. 1.0f provides argmax among all the alignments for each token.
-2. `quality-score-type`: Different types of quality score (free, expensive) subject to change.
-3. `concat-strategy`: Faithful to source text or simply concatenate by space.
+1. `alignment`: Set to true to return alignment, false to not.
+2. `quality`: Set to true to return quality-scores, false to not. 
+3. `alignment-threshold`: Alignment threshold dictates which values to filter to make what would be a dense alignment matrix into a sparse representation, making it easily consumable for the client. A value of 0.0f means do not filter out any, 0.2f is default. 1.0f provides argmax among all the alignments for each token.
+4. `quality-score-type`: Different types of quality score (free, expensive) subject to change. Defaults to free.
+5. `concat-strategy`: Faithful to source text or simply concatenate by space.
