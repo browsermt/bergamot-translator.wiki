@@ -10,6 +10,7 @@ alignment-threshold: 0.2f # Float value
 quality: false # true | false
 quality-score-type: free # free | expensive
 concat-strategy: faithful # faithful | space 
+sentence-mappings: true | false 
 ```
 
 ## Documentation
@@ -19,3 +20,4 @@ concat-strategy: faithful # faithful | space
 3. `alignment-threshold`: Alignment threshold dictates which values to filter to make what would be a dense alignment matrix into a sparse representation, making it easily consumable for the client. A value of 0.0f means do not filter out any, 0.2f is default. 1.0f provides argmax among all the alignments for each token.
 4. `quality-score-type`: Different types of quality score (free, expensive) subject to change. Defaults to free.
 5. `concat-strategy`: Faithful to source text or simply concatenate by space.
+6. `sentence-mappings`: Packs optional sentence boundary information, matching one to one in source and target for possible uses downstream.
