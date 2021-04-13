@@ -7,7 +7,7 @@ This page documents the draft of intended options passed by the client/consumer 
 ```yaml
 alignment: true # true | false
 alignment-threshold: 0.2f # Float value
-quality: false # true | false
+quality-score: false # true | false
 quality-score-type: free # free | expensive
 concat-strategy: faithful # faithful | space 
 sentence-mappings: true | false 
